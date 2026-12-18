@@ -6,9 +6,10 @@ let list = require('./cloudfront-list')
  *
  * @param {Object} params
  * @param {String} params.stackname - the name of the currently deployed stack
+ * @param {Array} params.cdn - the app's @cdn pragma value; if unset, CloudFront is not queried
  * @param {Function} callback - node errback (err, {url, s3, apigateway})=>
  */
-module.exports = function reads ({ aws, stackname, stage }, callback) {
+module.exports = function reads ({ aws, stackname, stage, cdn }, callback) {
 
   let clean = str => str.replace(`/${stage}`, '').replace('http://', '').replace('https://', '')
 
@@ -19,6 +20,8 @@ module.exports = function reads ({ aws, stackname, stage }, callback) {
         .catch(callback)
     },
     cf (callback) {
+      // Without @cdn, we neither manage nor read CloudFront distributions
+      if (!cdn) return callback(null, [])
       list(aws, callback)
     },
   },

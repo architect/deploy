@@ -13,6 +13,7 @@ module.exports = function getAppApex (params, callback) {
     aws,
     stackname,
     stage,
+    cdn: arc.cdn,
   },
   function done (err, result) {
     if (err) callback(err)
