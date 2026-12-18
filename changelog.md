@@ -1,9 +1,11 @@
 # Architect Deploy changelog
 
 ---
-### [7.0.2] TBD
+### [7.0.4] 2026-12-18
 
-- chore: drop fs-extra dependency in favour of native node FS APIs, test on node 26 in CI
+- fix: do not list CDN distributions if app does not use `@cdn` (#401) (5 minutes ago) <Fil Maj>
+- chore: add node 26 to CI, drop fs-extra in favour of native node FS API (#400) (3 months ago) <Fil Maj>
+- fix: move to node test runner (#397) (4 months ago) <Brian LeRoux>
 
 ---
 ### [7.0.1] 2025-12-15
