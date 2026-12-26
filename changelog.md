@@ -1,5 +1,11 @@
 # Architect Deploy changelog
 
+## [7.0.5] 2026-??-??
+
+### Fixed
+
+- Handle CDN invalidations only if CDN explicitly enabled
+
 ---
 ### [7.0.4] 2026-12-18
 
